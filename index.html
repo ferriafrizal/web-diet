@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KosFit - Rencana Diet Anak Kos (Tempe, Telur & Sayuran) dan Jadwal Olahraga Kamar Kos Lengkap per Jam & Repetisi." />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>" />
+  <title>KosFit — Diet & Olahraga Anak Kos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar / Mobile Header -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🥗</div>
+        <div>
+          <span class="brand-name">KosFit</span>
+          <span class="brand-tag">Diet & Workout Anak Kos</span>
+        </div>
+      </div>
+
+      <nav class="nav-desktop">
+        <button class="nav-btn active" data-tab="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span>Ringkasan & Jadwal</span>
+        </button>
+        <button class="nav-btn" data-tab="meals" type="button">
+          <span class="nav-icon" aria-hidden="true">🍳</span>
+          <span>Menu Tempe & Telur</span>
+        </button>
+        <button class="nav-btn" data-tab="workout" type="button">
+          <span class="nav-icon" aria-hidden="true">💪</span>
+          <span>Jadwal Olahraga</span>
+        </button>
+        <button class="nav-btn" data-tab="progress" type="button">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span>Target & Progres</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-pill" title="Hari berturut-turut mencatat aktivitas">
+          <span>🔥</span>
+          <span>Streak: <strong id="sidebar-streak">1</strong> hari</span>
+        </div>
+        <button id="theme-toggle-desktop" class="btn-icon-text" type="button" aria-label="Ganti tema gelap atau terang">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Mode Gelap</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <div class="brand-compact">
+          <span class="brand-logo-sm" aria-hidden="true">🥗</span>
+          <div>
+            <strong>KosFit</strong>
+            <small id="mobile-date-label">Hari ini</small>
+          </div>
+        </div>
+        <div class="mobile-header-actions">
+          <span class="streak-badge-sm">🔥 <span id="mobile-streak">1</span></span>
+          <button id="theme-toggle-mobile" class="icon-btn" type="button" aria-label="Ganti tema">🌙</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <!-- ===================== TAB 1: DASHBOARD ===================== -->
+        <section id="tab-dashboard" class="tab-panel active" aria-labelledby="heading-dashboard">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <p class="hero-eyebrow" id="greeting-day">Jadwal Sehat Anak Kos</p>
+                <h1 id="heading-dashboard" class="hero-title">Semangat Sehat Hari Ini!</h1>
+                <p class="hero-subtitle" id="next-activity-banner">Memuat jadwal berikutnya...</p>
+              </div>
+              <div class="hero-clock-box">
+                <span class="clock-label">Jam Sekarang</span>
+                <strong id="live-clock" class="tabular-nums">00:00</strong>
+              </div>
+            </div>
+
+            <div class="day-switcher-wrap">
+              <span class="day-switcher-label">Pilih Hari:</span>
+              <div class="day-pills" id="global-day-pills" role="tablist" aria-label="Pilih Hari"></div>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Kalori Masuk</span>
+                <span class="kpi-badge green" id="kpi-cal-pct">0%</span>
+              </div>
+              <div class="kpi-value tabular-nums">
+                <span id="kpi-cal-current">0</span>
+                <small>/ <span id="kpi-cal-target">1800</span> kkal</small>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill green" id="kpi-cal-bar" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Protein (Tempe & Telur)</span>
+                <span class="kpi-badge amber" id="kpi-prot-pct">0%</span>
+              </div>
+              <div class="kpi-value tabular-nums">
+                <span id="kpi-prot-current">0</span>g
+                <small>/ <span id="kpi-prot-target">95</span>g</small>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill amber" id="kpi-prot-bar" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Olahraga Selesai</span>
+                <span class="kpi-badge blue" id="kpi-work-pct">0%</span>
+              </div>
+              <div class="kpi-value tabular-nums">
+                <span id="kpi-work-done">0</span>
+                <small>/ <span id="kpi-work-total">0</span> gerakan</small>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" id="kpi-work-bar" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Budget Makan Hari Ini</span>
+                <span class="kpi-badge neutral" id="kpi-budget-status">Hemat</span>
+              </div>
+              <div class="kpi-value tabular-nums">
+                <span id="kpi-budget-spent">Rp 0</span>
+                <small>/ <span id="kpi-budget-limit">Rp 35.000</span></small>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" id="kpi-budget-bar" style="width: 0%"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Water Tracker + Quick Actions -->
+          <div class="dashboard-two-col">
+            <section class="card water-card">
+              <div class="card-header">
+                <div>
+                  <h2>💧 Tracker Air Minum</h2>
+                  <p class="muted">Target minimal 8 gelas (2 Liter) per hari</p>
+                </div>
+                <strong class="water-count tabular-nums"><span id="water-current">0</span> / 8 gelas</strong>
+              </div>
+              <div class="water-cups" id="water-cups" aria-label="Indikator gelas air"></div>
+              <div class="water-actions">
+                <button id="btn-water-minus" class="btn btn-outline btn-sm" type="button">-1 Gelas</button>
+                <button id="btn-water-plus" class="btn btn-primary btn-sm" type="button">+1 Gelas (250 ml)</button>
+              </div>
+            </section>
+
+            <section class="card quick-tips-card">
+              <div class="card-header">
+                <h2>✨ Aturan Emas Diet Anak Kos</h2>
+              </div>
+              <ul class="tips-list">
+                <li><strong>Protein Utama:</strong> Kombinasi <strong>tempe + telur</strong> tiap hari sudah mencukupi asam amino esensial dengan harga paling hemat.</li>
+                <li><strong>Porsi Sayuran:</strong> Isi ½ piring dengan sayuran (bayam, sawi, kangkung, buncis, brokoli, timun) agar kenyang lebih lama.</li>
+                <li><strong>Teknik Olah:</strong> Prioritaskan rebus, kukus, panggang teflon, atau tumis sedikit minyak (1 sdt).</li>
+                <li><strong>Tidur Cukup:</strong> Tidur 7–8 jam (maksimal jam 22.30) membantu pemulihan otot & mengontrol nafsu makan.</li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Unified Daily Timeline -->
+          <section class="card timeline-card">
+            <div class="card-header">
+              <div>
+                <h2>🕒 Timeline Harian Terpadu (<span id="timeline-day-name">Senin</span>)</h2>
+                <p class="muted">Urutan waktu olahraga, makan sehat, dan istirahat dari pagi hingga malam</p>
+              </div>
+              <div class="timeline-legend">
+                <span class="dot workout"></span> Olahraga
+                <span class="dot meal"></span> Makan
+                <span class="dot habit"></span> Kebiasaan
+              </div>
+            </div>
+            <div class="timeline-list" id="daily-timeline"></div>
+          </section>
+        </section>
+
+        <!-- ===================== TAB 2: MEAL PLANNER ===================== -->
+        <section id="tab-meals" class="tab-panel" aria-labelledby="heading-meals">
+          <div class="section-header">
+            <div>
+              <h1 id="heading-meals">🍳 Menu Diet Anak Kos</h1>
+              <p class="muted">Menu utama <strong>Tempe, Telur & Sayuran</strong> dengan jadwal makan teratur & ramah kantong</p>
+            </div>
+            <button id="btn-open-custom-meal" class="btn btn-primary" type="button">+ Tambah Menu Custom</button>
+          </div>
+
+          <div class="controls-bar card">
+            <div class="control-group">
+              <label for="meal-mode-select">Mode Masak Kos:</label>
+              <select id="meal-mode-select" class="select-input">
+                <option value="all">Semua (Campuran Warteg & Masak)</option>
+                <option value="ricecooker">Rice Cooker / Rebus / Teflon Kos</option>
+                <option value="warteg">Warteg / Kantin / Beli Jadi</option>
+              </select>
+            </div>
+            <div class="meal-day-summary tabular-nums">
+              <span>Total Hari Ini: <strong id="meal-summary-cal">0 kkal</strong></span>
+              <span>•</span>
+              <span>Protein: <strong id="meal-summary-prot">0g</strong></span>
+              <span>•</span>
+              <span>Biaya: <strong id="meal-summary-cost">Rp 0</strong></span>
+            </div>
+          </div>
+
+          <div class="day-pills compact" id="meal-day-pills" role="tablist" aria-label="Pilih Hari Menu"></div>
+
+          <div id="meal-list" class="meal-grid"></div>
+
+          <!-- Custom Meals Logged Today -->
+          <section class="card custom-meals-section" id="custom-meals-section" hidden>
+            <div class="card-header">
+              <h2>📝 Makanan Tambahan / Custom Hari Ini</h2>
+            </div>
+            <div id="custom-meals-list" class="custom-meals-list"></div>
+          </section>
+
+          <!-- Weekly Grocery List -->
+          <section class="card grocery-card">
+            <div class="card-header">
+              <div>
+                <h2>🛒 Daftar Belanja Mingguan Anak Kos</h2>
+                <p class="muted">Stok wajib tempe, telur, dan sayuran untuk 7 hari (± Rp 140.000 – Rp 175.000/minggu)</p>
+              </div>
+              <button id="btn-reset-grocery" class="btn btn-outline btn-sm" type="button">Reset Checklist</button>
+            </div>
+            <div id="grocery-list" class="grocery-grid"></div>
+          </section>
+        </section>
+
+        <!-- ===================== TAB 3: WORKOUT PLANNER ===================== -->
+        <section id="tab-workout" class="tab-panel" aria-labelledby="heading-workout">
+          <div class="section-header">
+            <div>
+              <h1 id="heading-workout">💪 Jadwal Olahraga Kamar Kos</h1>
+              <p class="muted">Lengkap dengan <strong>jam latihan, jumlah set, repetisi (seperti push-up berapa kali)</strong>, dan timer otomatis</p>
+            </div>
+            <button id="btn-open-timer" class="btn btn-primary" type="button">⏱️ Buka Timer Latihan</button>
+          </div>
+
+          <div class="controls-bar card">
+            <div class="control-group">
+              <label for="workout-level-select">Level Latihan:</label>
+              <select id="workout-level-select" class="select-input">
+                <option value="beginner">Pemula (Repetisi lebih ringan)</option>
+                <option value="intermediate" selected>Menengah (Standar)</option>
+                <option value="advanced">Lanjut (Repetisi lebih tinggi)</option>
+              </select>
+            </div>
+            <label class="switch-label">
+              <input type="checkbox" id="low-impact-toggle" checked />
+              <span>Mode Kamar Kos (Low-Impact / Tanpa Lompat Berisik)</span>
+            </label>
+          </div>
+
+          <div class="day-pills compact" id="workout-day-pills" role="tablist" aria-label="Pilih Hari Olahraga"></div>
+
+          <div class="workout-day-banner card" id="workout-day-banner">
+            <div>
+              <span class="banner-pill" id="workout-focus-badge">Fokus Hari Ini</span>
+              <h2 id="workout-day-title">Upper Body & Push</h2>
+              <p id="workout-day-desc" class="muted">Deskripsi latihan hari ini</p>
+            </div>
+            <div class="workout-meta-stats tabular-nums">
+              <div class="meta-box">
+                <span>Estimasi Durasi</span>
+                <strong id="workout-est-duration">35 mnt</strong>
+              </div>
+              <div class="meta-box">
+                <span>Estimasi Bakar</span>
+                <strong id="workout-est-cal">220 kkal</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Morning & Afternoon Workout Sessions -->
+          <div id="workout-sessions-container" class="workout-sessions"></div>
+        </section>
+
+        <!-- ===================== TAB 4: PROGRESS & CALCULATOR ===================== -->
+        <section id="tab-progress" class="tab-panel" aria-labelledby="heading-progress">
+          <div class="section-header">
+            <div>
+              <h1 id="heading-progress">📊 Target Kalori & Progres Berat Badan</h1>
+              <p class="muted">Hitung kebutuhan kalori harianmu dan pantau perkembangan berat badan mingguan</p>
+            </div>
+          </div>
+
+          <div class="progress-grid">
+            <!-- Profile & Calorie Calculator -->
+            <section class="card">
+              <div class="card-header">
+                <h2>🧮 Kalkulator Diet Anak Kos</h2>
+              </div>
+              <form id="profile-form" class="form-grid">
+                <div class="form-field">
+                  <label for="prof-gender">Jenis Kelamin</label>
+                  <select id="prof-gender" class="select-input">
+                    <option value="male">Laki-laki</option>
+                    <option value="female">Perempuan</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="prof-age">Usia (tahun)</label>
+                  <input type="number" id="prof-age" min="15" max="70" value="21" required />
+                </div>
+                <div class="form-field">
+                  <label for="prof-height">Tinggi Badan (cm)</label>
+                  <input type="number" id="prof-height" min="130" max="220" value="168" required />
+                </div>
+                <div class="form-field">
+                  <label for="prof-weight">Berat Badan Saat Ini (kg)</label>
+                  <input type="number" id="prof-weight" min="35" max="180" step="0.1" value="68" required />
+                </div>
+                <div class="form-field">
+                  <label for="prof-target-weight">Target Berat Badan (kg)</label>
+                  <input type="number" id="prof-target-weight" min="35" max="180" step="0.1" value="62" required />
+                </div>
+                <div class="form-field">
+                  <label for="prof-activity">Aktivitas Harian</label>
+                  <select id="prof-activity" class="select-input">
+                    <option value="1.2">Jarang bergerak (kuliah/kerja duduk)</option>
+                    <option value="1.375" selected>Ringan (olahraga 2-3x/minggu)</option>
+                    <option value="1.55">Sedang (olahraga 4-5x/minggu)</option>
+                    <option value="1.725">Aktif (olahraga 6-7x/minggu)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="prof-goal">Tujuan Program</label>
+                  <select id="prof-goal" class="select-input">
+                    <option value="lose" selected>Turun Berat Badan (Defisit Sehat)</option>
+                    <option value="maintain">Jaga Berat Badan & Lebih Bugar</option>
+                    <option value="gain">Naik Massa Otot (Surplus Bersih)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="prof-budget">Budget Makan / Hari (Rp)</label>
+                  <input type="number" id="prof-budget" min="10000" max="200000" step="1000" value="35000" required />
+                </div>
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn btn-primary">Simpan & Hitung Target</button>
+                </div>
+              </form>
+
+              <div class="calc-results" id="calc-results">
+                <div class="calc-stat">
+                  <span>BMI Kamu</span>
+                  <strong id="res-bmi" class="tabular-nums">24.1</strong>
+                  <small id="res-bmi-cat">Normal</small>
+                </div>
+                <div class="calc-stat">
+                  <span>TDEE (Kebutuhan)</span>
+                  <strong id="res-tdee" class="tabular-nums">2150 kkal</strong>
+                  <small>Kalori pemeliharaan</small>
+                </div>
+                <div class="calc-stat highlight">
+                  <span>Target Harian</span>
+                  <strong id="res-target-cal" class="tabular-nums">1750 kkal</strong>
+                  <small id="res-goal-note">Defisit 400 kkal</small>
+                </div>
+                <div class="calc-stat">
+                  <span>Target Protein</span>
+                  <strong id="res-target-prot" class="tabular-nums">95 g</strong>
+                  <small>Dari tempe & telur</small>
+                </div>
+              </div>
+            </section>
+
+            <!-- Weight Log & Chart -->
+            <section class="card">
+              <div class="card-header">
+                <h2>📈 Grafik Progres Berat Badan</h2>
+              </div>
+              <form id="weight-log-form" class="inline-form">
+                <input type="date" id="weight-log-date" required aria-label="Tanggal timbang" />
+                <input type="number" id="weight-log-val" step="0.1" min="30" max="200" placeholder="Berat (kg)" required aria-label="Berat badan dalam kg" />
+                <button type="submit" class="btn btn-primary btn-sm">Catat</button>
+              </form>
+
+              <div class="chart-container" id="weight-chart-container">
+                <svg id="weight-chart-svg" viewBox="0 0 500 220" role="img" aria-label="Grafik perkembangan berat badan"></svg>
+              </div>
+
+              <div class="weight-history-list" id="weight-history-list"></div>
+            </section>
+          </div>
+
+          <!-- Backup & Restore -->
+          <section class="card backup-card">
+            <div class="card-header">
+              <div>
+                <h2>💾 Backup & Pindah Perangkat</h2>
+                <p class="muted">Karena KosFit berjalan 100% di browser (statis untuk GitHub Pages), kamu bisa ekspor datamu kapan saja.</p>
+              </div>
+            </div>
+            <div class="backup-actions">
+              <button id="btn-export-data" class="btn btn-outline" type="button">⬇️ Export Data (JSON)</button>
+              <label class="btn btn-outline file-btn">
+                ⬆️ Import Data (JSON)
+                <input type="file" id="input-import-data" accept="application/json" hidden />
+              </label>
+              <button id="btn-reset-all" class="btn btn-danger-outline" type="button">🗑️ Reset Semua Data</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="nav-mobile" aria-label="Navigasi Bawah">
+      <button class="nav-mobile-btn active" data-tab="dashboard" type="button">
+        <span aria-hidden="true">🏠</span>
+        <span>Jadwal</span>
+      </button>
+      <button class="nav-mobile-btn" data-tab="meals" type="button">
+        <span aria-hidden="true">🍳</span>
+        <span>Makan</span>
+      </button>
+      <button class="nav-mobile-btn" data-tab="workout" type="button">
+        <span aria-hidden="true">💪</span>
+        <span>Olahraga</span>
+      </button>
+      <button class="nav-mobile-btn" data-tab="progress" type="button">
+        <span aria-hidden="true">📊</span>
+        <span>Progres</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MODAL: WORKOUT TIMER ===================== -->
+  <dialog id="timer-dialog" class="modal-dialog" aria-labelledby="timer-dialog-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="timer-dialog-title">⏱️ Timer Latihan</h2>
+        <button class="icon-btn close-dialog" data-close="timer-dialog" type="button" aria-label="Tutup timer">✕</button>
+      </div>
+      <div class="timer-body">
+        <p id="timer-exercise-name" class="timer-exercise">Pilih gerakan atau pakai timer bebas</p>
+        <p id="timer-exercise-target" class="muted">3 set × 12 repetisi • Istirahat 45 detik</p>
+
+        <div class="timer-mode-tabs">
+          <button class="chip active" data-timer-preset="work" type="button">Kerja (40 dtk)</button>
+          <button class="chip" data-timer-preset="rest" type="button">Istirahat (45 dtk)</button>
+          <button class="chip" data-timer-preset="plank" type="button">Plank (30 dtk)</button>
+          <button class="chip" data-timer-preset="longrest" type="button">Istirahat 60 dtk</button>
+        </div>
+
+        <div class="timer-display-ring">
+          <div id="timer-display" class="timer-clock tabular-nums">00:40</div>
+          <span id="timer-status-text" class="timer-status">Siap mulai</span>
+        </div>
+
+        <div class="timer-controls">
+          <button id="btn-timer-start" class="btn btn-primary" type="button">▶ Mulai</button>
+          <button id="btn-timer-pause" class="btn btn-outline" type="button">⏸ Jeda</button>
+          <button id="btn-timer-reset" class="btn btn-outline" type="button">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== MODAL: CUSTOM MEAL ===================== -->
+  <dialog id="custom-meal-dialog" class="modal-dialog" aria-labelledby="custom-meal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="custom-meal-title">🍽️ Tambah Menu Custom</h2>
+        <button class="icon-btn close-dialog" data-close="custom-meal-dialog" type="button" aria-label="Tutup form">✕</button>
+      </div>
+      <form id="custom-meal-form" class="form-grid">
+        <div class="form-field full-width">
+          <label for="cm-name">Nama Makanan</label>
+          <input type="text" id="cm-name" placeholder="Contoh: Tempe bacem + telur rebus + bayam" required />
+        </div>
+        <div class="form-field">
+          <label for="cm-time">Jam Makan</label>
+          <input type="time" id="cm-time" value="12:30" required />
+        </div>
+        <div class="form-field">
+          <label for="cm-cal">Kalori (kkal)</label>
+          <input type="number" id="cm-cal" min="10" max="2000" value="350" required />
+        </div>
+        <div class="form-field">
+          <label for="cm-prot">Protein (gram)</label>
+          <input type="number" id="cm-prot" min="0" max="150" value="20" required />
+        </div>
+        <div class="form-field">
+          <label for="cm-cost">Harga (Rp)</label>
+          <input type="number" id="cm-cost" min="0" max="500000" step="500" value="10000" required />
+        </div>
+        <div class="form-actions full-width">
+          <button type="button" class="btn btn-outline close-dialog" data-close="custom-meal-dialog">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Menu</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
